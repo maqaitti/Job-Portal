@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Providers;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
+use App\Models\Job;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
+
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        Model::preventLazyLoading();
+
+         Gate::define('edit-job', function(User $user, Job $job){
+            return $job->user_id === $user->id;
+
+            //return $job->employer->user->is($user);
+        });
+    }
+}
